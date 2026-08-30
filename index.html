@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>写真を、売れるイラストへ。｜商用レベル変換プロンプト完全ガイド</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;800&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fdfcfa;
+    --paper-warm:#f7f4ef;
+    --ink:#2b2a26;
+    --ink-soft:#6b6960;
+    --moss:#6f7a5a;
+    --moss-deep:#4f5a3f;
+    --clay:#b98a5e;
+    --line:#e4e0d6;
+    --card:#ffffff;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Noto Sans JP',sans-serif;
+    font-weight:300;
+    line-height:1.9;
+    letter-spacing:.02em;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mincho{font-family:'Shippori Mincho',serif;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:76px 0 0;
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero-eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:12px;
+    letter-spacing:.28em;
+    color:var(--moss-deep);
+    margin-bottom:22px;
+  }
+  .hero-eyebrow::before,.hero-eyebrow::after{
+    content:"";
+    width:20px;height:1px;background:var(--moss);
+    opacity:.6;
+  }
+  h1.hero-title{
+    font-size:clamp(30px,5.4vw,50px);
+    font-weight:800;
+    line-height:1.55;
+    margin:0 0 18px;
+    color:var(--ink);
+  }
+  h1.hero-title small{
+    display:block;
+    font-size:.42em;
+    font-weight:500;
+    color:var(--ink-soft);
+    letter-spacing:.14em;
+    margin-top:14px;
+  }
+  .hero-sub{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    max-width:480px;
+    margin:0 auto 40px;
+  }
+
+  /* 差し替え用ヒーロー画像 */
+  .hero-img-frame{
+    margin:0 auto;
+    max-width:640px;
+    aspect-ratio:4/3;
+    background:
+      linear-gradient(135deg, var(--paper-warm) 25%, transparent 25%) -10px 0/20px 20px,
+      linear-gradient(225deg, var(--paper-warm) 25%, transparent 25%) -10px 0/20px 20px,
+      linear-gradient(315deg, var(--paper-warm) 25%, transparent 25%) 0 0/20px 20px,
+      linear-gradient(45deg, var(--paper-warm) 25%, #fff 25%) 0 0/20px 20px;
+    border:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--ink-soft);
+    font-size:12px;
+    letter-spacing:.1em;
+    position:relative;
+  }
+  .hero-img-frame img{
+    width:100%;height:100%;object-fit:cover;display:block;
+  }
+  .swap-tag{
+    position:absolute;
+    bottom:10px;right:10px;
+    background:rgba(43,42,38,.78);
+    color:#fff;
+    font-size:10.5px;
+    padding:4px 9px;
+    letter-spacing:.06em;
+    border-radius:2px;
+  }
+
+  section{padding:70px 0;}
+  .divider{
+    width:1px;height:52px;background:var(--line);
+    margin:0 auto;
+  }
+
+  /* ---------- INTRO ---------- */
+  .intro p{margin:0 0 20px;font-size:15px;}
+  .intro-lead{
+    font-size:17px;
+    color:var(--ink);
+    font-weight:400;
+  }
+  .need-list{
+    list-style:none;padding:0;margin:26px 0 30px;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .need-list li{
+    padding:15px 4px;
+    border-bottom:1px dashed var(--line);
+    font-size:14.5px;
+    display:flex;
+    gap:12px;
+  }
+  .need-list li:last-child{border-bottom:none;}
+  .need-list li::before{
+    content:"◦";
+    color:var(--moss);
+    font-size:16px;
+    flex:0 0 auto;
+  }
+
+  /* ---------- SECTION LABEL ---------- */
+  .section-label{
+    text-align:center;
+    margin-bottom:44px;
+  }
+  .section-label .num{
+    font-family:'Shippori Mincho',serif;
+    font-size:13px;
+    letter-spacing:.3em;
+    color:var(--moss-deep);
+    display:block;
+    margin-bottom:10px;
+  }
+  .section-label h2{
+    font-family:'Shippori Mincho',serif;
+    font-size:clamp(22px,3.6vw,30px);
+    font-weight:600;
+    margin:0;
+  }
+
+  /* ---------- PROMPT CARD ---------- */
+  .prompt-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    margin-bottom:52px;
+  }
+  .prompt-card-head{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+  }
+  @media (max-width:600px){
+    .prompt-card-head{grid-template-columns:1fr;}
+  }
+  .prompt-img-frame{
+    aspect-ratio:3/4;
+    background:var(--paper-warm);
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+    border-bottom:1px solid var(--line);
+  }
+  @media (min-width:601px){
+    .prompt-img-frame{border-bottom:none;border-right:1px solid var(--line);}
+  }
+  .prompt-img-frame img{width:100%;height:100%;object-fit:cover;display:block;}
+  .placeholder-txt{
+    color:var(--ink-soft);
+    font-size:12px;
+    letter-spacing:.08em;
+    text-align:center;
+    line-height:1.8;
+  }
+  .prompt-intro{
+    padding:32px 30px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  .prompt-tag{
+    font-family:'Shippori Mincho',serif;
+    font-size:12px;
+    letter-spacing:.2em;
+    color:var(--moss-deep);
+    margin-bottom:8px;
+  }
+  .prompt-intro h3{
+    font-family:'Shippori Mincho',serif;
+    font-size:22px;
+    font-weight:600;
+    margin:0 0 14px;
+  }
+  .prompt-intro p{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    margin:0 0 10px;
+  }
+  .fit-badges{
+    display:flex;flex-wrap:wrap;gap:8px;
+    margin-top:14px;
+  }
+  .fit-badges span{
+    font-size:11px;
+    padding:5px 10px;
+    border:1px solid var(--line);
+    color:var(--moss-deep);
+    border-radius:20px;
+  }
+
+  .prompt-body{padding:0 30px 34px;}
+  .prompt-body h4{
+    font-size:12.5px;
+    letter-spacing:.1em;
+    color:var(--ink-soft);
+    margin:26px 0 10px;
+    font-weight:500;
+  }
+  .prompt-box{
+    background:var(--paper-warm);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px 22px;
+    font-size:13px;
+    color:var(--ink);
+    white-space:pre-wrap;
+    line-height:1.95;
+    position:relative;
+  }
+  .copy-btn{
+    position:absolute;
+    top:12px;right:12px;
+    font-size:11px;
+    background:var(--ink);
+    color:#fff;
+    border:none;
+    padding:6px 12px;
+    border-radius:20px;
+    cursor:pointer;
+    letter-spacing:.05em;
+    font-family:'Noto Sans JP',sans-serif;
+  }
+  .copy-btn:hover{background:var(--moss-deep);}
+  .tip-box{
+    margin-top:16px;
+    padding:16px 18px;
+    border-left:2px solid var(--moss);
+    background:transparent;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  .tip-box b{color:var(--ink);font-weight:500;}
+
+  /* ---------- HOW TO ---------- */
+  .steps{
+    counter-reset:step;
+    display:grid;
+    gap:16px;
+  }
+  .step{
+    display:grid;
+    grid-template-columns:44px 1fr;
+    gap:18px;
+    align-items:start;
+    padding:20px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .step:last-child{border-bottom:none;}
+  .step .n{
+    font-family:'Shippori Mincho',serif;
+    font-size:24px;
+    color:var(--moss);
+    line-height:1;
+  }
+  .step h4{margin:0 0 6px;font-size:15px;font-weight:500;}
+  .step p{margin:0;font-size:13.5px;color:var(--ink-soft);}
+
+  /* ---------- WORK TIPS ---------- */
+  .worktips{
+    background:var(--moss-deep);
+    color:#fbf9f4;
+    border-radius:var(--radius);
+    padding:52px 40px;
+  }
+  .worktips .section-label h2,.worktips .section-label .num{color:#fbf9f4;}
+  .worktips-lead{
+    font-size:15.5px;
+    text-align:center;
+    max-width:520px;
+    margin:0 auto 40px;
+    color:#f1efe6;
+  }
+  .worktips-lead b{color:#fff;}
+  .wt-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+  }
+  @media (max-width:600px){.wt-grid{grid-template-columns:1fr;}}
+  .wt-card{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.18);
+    padding:22px 22px 24px;
+    border-radius:var(--radius);
+  }
+  .wt-card .wt-num{
+    font-family:'Shippori Mincho',serif;
+    font-size:12px;
+    letter-spacing:.15em;
+    color:#c9d4b9;
+    margin-bottom:10px;
+    display:block;
+  }
+  .wt-card h4{margin:0 0 10px;font-size:15px;font-weight:500;color:#fff;}
+  .wt-card p{margin:0;font-size:13px;color:#e5e2d6;}
+  .cta-line{
+    text-align:center;
+    margin-top:40px;
+    padding-top:30px;
+    border-top:1px solid rgba(255,255,255,.18);
+  }
+  .cta-line .big{
+    font-family:'Shippori Mincho',serif;
+    font-size:19px;
+    display:block;
+    margin-bottom:6px;
+  }
+  .cta-line span.small{font-size:12.5px;color:#d8d5c8;}
+
+  footer{
+    text-align:center;
+    padding:40px 0 60px;
+    font-size:11px;
+    color:var(--ink-soft);
+    letter-spacing:.08em;
+  }
+
+  ::selection{background:var(--moss);color:#fff;}
+</style>
+</head>
+<body>
+
+<div class="hero wrap">
+  <span class="hero-eyebrow mincho">HOME WORK × AI PROMPT GUIDE</span>
+  <h1 class="hero-title mincho">写真を、<br>売れるイラストへ。
+    <small>スマホの1枚が、商用レベルの素材に変わる神プロンプト集</small>
+  </h1>
+  <p class="hero-sub">クラウドワークス・ココナラでの案件対応から、広告・ポスター素材まで。<br>ChatGPTに写真を渡すだけで完成する、2つの変換プロンプトをご紹介します。</p>
+
+  <!-- ▼画像差し替え①：タイトル背景・アイキャッチ画像（推奨:横4:3、明るめの写真 or 完成イラスト例） -->
+ <img src="images/top.png " style="width:100%; border-radius:14px;">
+</div>
+
+<div class="divider"></div>
+
+<section class="intro wrap">
+  <p class="intro-lead">スマホで撮った何気ない写真、そのまま眠らせていませんか？📸</p>
+  <p>実はChatGPTを使えば、在宅ワークでそのまま使える「プロ級イラスト」が一瞬で作れてしまいます。専門的な絵のスキルも、高価なソフトも必要ありません。必要なのは、写真1枚と、これから紹介するプロンプトだけです。</p>
+
+  <ul class="need-list">
+    <li>クラウドワークスやココナラで受けられる案件の幅を広げたい</li>
+    <li>ポスターや広告にそのまま使える、高品質な素材が欲しい</li>
+    <li>イラストは描けないけれど、デザイン系の案件にも挑戦してみたい</li>
+  </ul>
+
+  <p>そんな方にこそ知ってほしい「神プロンプト」を、今日は2種類ご用意しました。写真をアップロードして貼り付けるだけで、雰囲気の異なる2タイプの商用レベルイラストが完成します。</p>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ PROMPT A ============ -->
+<section class="wrap">
+  <div class="section-label">
+    <span class="num mincho">PROMPT — A</span>
+    <h2>ミニマル・北欧風アート</h2>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-head">
+      <!-- ▼画像差し替え②：Aタイプの完成イメージ（推奨:縦3:4、上半分=写真/下半分=北欧風イラストの完成例） -->
+      <div class="prompt-img-frame" id="img-a">
+        <img src="" alt="ミニマル北欧風アートの完成イメージ" onerror="this.style.display='none'">
+        <div class="placeholder-txt"> <img src="images/1.jpg " style="width:100%; border-radius:14px;"></div>
+        <span class="swap-tag">REPLACE IMAGE</span>
+      </div>
+      <div class="prompt-intro">
+        <span class="prompt-tag mincho">TYPE A</span>
+        <h3 class="mincho">静けさと余白の美学</h3>
+        <p>上半分は元の写真の質感をそのまま活かし、下半分をシンプルな線と面で構成した抽象イラストに変換。北欧デザインや美術展ポスターのような、上品で洗練された1枚に仕上がります。</p>
+        <p>文字要素や落ち着いた配色との相性がよく、ブランディング色の強い案件やインテリア系の投稿に向いています。</p>
+        <div class="fit-badges">
+          <span>ポスター・雑貨系デザイン</span>
+          <span>インテリア・暮らし系SNS</span>
+          <span>落ち着いた雰囲気のLP</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prompt-body">
+      <h4>PROMPT TEXT ▽ タップでコピーしてChatGPTに貼り付け</h4>
+      <div class="prompt-box" id="promptA">
+<button class="copy-btn" onclick="copyPrompt('promptA', this)">コピー</button>アップロードした写真1枚ごとに、個別のハイエンドでミニマルなデザインのポスターを作成してください。
+
+複数の画像を組み合わせたコラージュは不可。各写真を独立した作品として出力してください。
+
+全体として、縦3:4の構図を採用し、上下のセクションの高さ比を厳密に1:1とし、それぞれがフレームの50％を占めるようにしてください。
+
+上半分は元の写真をそのまま残し、主な構図、本来の質感、自然な光と影、そしてオリジナルの色彩の雰囲気を維持してください。プロの写真やアート展の品質を感じさせるため、プロの写真家による繊細なカラーグレーディングのみを施してください。
+
+アスペクト比に合わせるため、空や地面、背景を自然に拡張しても構いませんが、被写体を引き伸ばしたり、歪めたり、変更したりしないでください。
+
+下半分は、写真から被写体の最も特徴的な輪郭と構造を抽出し、シンプルな幾何学的形状、フラットカラー、細い線、余白を用いて、様式化された抽象的な表現に仕上げます。
+
+写実的なイラストや複雑なディテールは避けますが、元の被写体が一目でわかるよう、その主要な特徴は残してください。カラーパレットは上部の写真から抽出し、水平線、垂直線、または抽象的な枠線要素は最小限に留めます。
+
+全体として、ベージュまたは明るい色の背景、十分な余白、中央に配置されたメインの被写体、そしてバランスの取れた控えめな構図を使用してください。
+
+国際的なデザインスタジオ、建築ポスター、美術展のポスター、高級ブランドのビジュアルシステムから着想を得た、簡潔な英語のタイトル、シンボル、年号、またはスタイルの参照を少量含めることができます。
+
+エレガントでモダン、洗練され、芸術的であり、下品な決まり文句、安っぽく質の低い印象、漫画的、電子的、またはテンプレート的な感覚は避けてください。</div>
+
+      <div class="tip-box">
+        <b>うまくいくコツ：</b>被写体の輪郭がはっきり分かる写真ほど、下半分のイラストが美しく整います。人物・植物・建物・食器など「形の特徴」がある写真がおすすめ。背景がごちゃついている写真は、あらかじめ被写体をアップで撮り直すか、トリミングしてから使うと仕上がりが安定します。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROMPT B ============ -->
+<section class="wrap">
+  <div class="section-label">
+    <span class="num mincho">PROMPT — B</span>
+    <h2>3Dジオラマ風イラスト</h2>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-card-head">
+      <!-- ▼画像差し替え③：Bタイプの完成イメージ（推奨:縦3:4、上半分=写真/下半分=ジオラマ風イラストの完成例） -->
+      <div class="prompt-img-frame" id="img-b">
+        <img src="" alt="3Dジオラマ風イラストの完成イメージ" onerror="this.style.display='none'">
+        <div class="placeholder-txt"><img src="images/2.jpg " style="width:100%; border-radius:14px;"></div>
+        <span class="swap-tag">REPLACE IMAGE</span>
+      </div>
+      <div class="prompt-intro">
+        <span class="prompt-tag mincho">TYPE B</span>
+        <h3 class="mincho">物語を感じるミニチュア世界</h3>
+        <p>下半分を、紙の模型やアイソメトリックな建築模型のようなミニチュア3Dイラストへ変換。被写体のポーズや関係性まで再構築するため、ストーリー性・可愛らしさを求める案件に向いています。</p>
+        <p>エディトリアルな英字タイトルも自動で組み込まれるため、雑誌の1ページのような完成度になります。</p>
+        <div class="fit-badges">
+          <span>キャラクター・ペット系投稿</span>
+          <span>子ども・ファミリー向け素材</span>
+          <span>物語性のあるSNSサムネイル</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="prompt-body">
+      <h4>PROMPT TEXT ▽ タップでコピーしてChatGPTに貼り付け</h4>
+      <div class="prompt-box" id="promptB">
+<button class="copy-btn" onclick="copyPrompt('promptB', this)">コピー</button>アップロードした写真1枚ごとに、独立したハイエンドなデザインポスターを作成してください。複数の写真を組み合わせたコラージュにはせず、各写真をそれぞれ個別の作品として出力してください。
+
+全体は縦3:4の構図とし、上下のセクションの高さを厳密に1:1に分割してください。それぞれがフレーム全体の50％を占めるようにします。
+
+上半分には元の写真を使用し、主要な構図、写実的な質感、自然な光と影、元の色彩や空気感を維持してください。アート雑誌、インディペンデント出版物、写真展の作品のような品質に仕上げるため、繊細で上質なカラーグレーディングのみを施します。
+
+フォーマットに合わせるため、空、地面、周囲の背景を違和感なく自然に拡張しても構いません。ただし、主要な被写体を引き伸ばしたり、歪めたり、変更したりしないでください。
+
+下半分では、写真から最も特徴的な「被写体・輪郭・ポーズ・物語的な関係性」を抽出し、紙の上に展示されたミニチュアの3D模型や建築模型のような、精巧でミニマルなアイソメトリック・イラストとして再構築してください。
+
+写真の細部を機械的に再現するのではなく、単純化したブロック状の造形、明瞭な輪郭、シンプルなレイヤー構造、ミニチュア空間内の関係性によって被写体を再表現します。元の被写体が一目で分かる特徴は残しながら、静かで抑制された、詩的なエディトリアル・イラストの質感に仕上げてください。
+
+全体には「アイソメトリック・パース」「ミニチュア風景」「ペーパーモデル」の構成原理を採用してください。被写体が切り抜かれ、小さな紙や台座の上に配置されているように見せ、周囲には十分な余白を設けます。
+
+立体感の対比、画面端での適度なクロッピング、繊細な影、最小限の小さなディテールによって、スケール感と静かな孤独感を表現してください。被写体を引き立てるため、ごく少数の補助的な要素を追加しても構いませんが、第二の視覚的な主役は作らないでください。
+
+カラーパレットは、すべて元の写真から抽出してください。被写体を象徴する、最も特徴的で雰囲気のある色を優先し、複雑な色彩を「凝縮・純化・軟化・統一」して、限られた色数のパレットへ整理します。
+
+元の写真が持つ暖色と寒色の関係性や色彩の個性は残しながら、視覚的なノイズや雑然さを減らしてください。色はより穏やかで抑制された柔らかなトーンとし、紙媒体のエディトリアル・イラストを思わせる質感に仕上げます。
+
+各ブロックは、同系色の明度差、隣接色の関係、ごくわずかな色相の変化によって区別してください。元の写真と関係のない固定的な配色は使用しないでください。細いインク線、フラットな色面、繊細な影、控えめな紙の粒子感によって、構造と奥行きを表現します。
+
+テキストは、構図の一部として巧みに組み込んでください。写真のテーマ、場所、動作、状態、または雰囲気から、短い英語タイトルを抽出します。必要に応じて、最小限の番号、短いフレーズ、小さな注釈を組み合わせても構いません。
+
+文字は細く、控えめで、モダンなエディトリアルデザインを感じさせるものにしてください。余白の端、被写体の台座、水平軸、アイソメトリック構造などに沿って配置し、グラフィックと調和した、静かで洗練されたタイポグラフィのリズムを形成します。
+
+全体として、「ミニマルなアイソメトリック・イラスト」「ミニチュア3D模型」「紙で作られた風景」「ハイエンドなエディトリアルデザイン」を参照し、静かで詩的、抑制的、精巧、そしてコレクションしたくなるようなビジュアルに仕上げてください。
+
+漫画的な雰囲気、高彩度で衝突する配色、元の写真と無関係な固定カラーパレット、プラスチックのような3Dの光沢、雑然とした複雑なシーン、ECサイトの商品画像のような表現、テンプレート的なデザインは避けてください。</div>
+
+      <div class="tip-box">
+        <b>うまくいくコツ：</b>人物やペットなど「ポーズ・仕草」が伝わる写真だと、ジオラマ化したときの物語性が際立ちます。1枚に被写体が2つ以上写っていると主役がぼやけやすいので、なるべく被写体が1つに絞られた写真を選ぶと安定した結果になります。
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ HOW TO ============ -->
+<section class="wrap">
+  <div class="section-label">
+    <span class="num mincho">HOW TO USE</span>
+    <h2>使い方</h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <span class="n mincho">01</span>
+      <div>
+        <h4>ChatGPTに元の写真をアップロード</h4>
+        <p>被写体がはっきり写っている写真を1枚選んで、ChatGPTのチャット画面に添付します。</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="n mincho">02</span>
+      <div>
+        <h4>A または B のプロンプトを貼り付けて送信</h4>
+        <p>作りたい雰囲気に合わせて、上記のプロンプトをそのままコピー＆ペースト。送信するだけで生成が始まります。</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="n mincho">03</span>
+      <div>
+        <h4>仕上がりを確認・微調整</h4>
+        <p>思った雰囲気と違う場合は「もう少し明るい配色で」「被写体を大きく」など、日本語で気軽に追加リクエストしてOKです。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ 在宅ワークのコツ ============ -->
+<section class="wrap">
+  <div class="worktips">
+    <div class="section-label">
+      <span class="num mincho">HOME WORK TIPS</span>
+      <h2>在宅ワークのコツ</h2>
+    </div>
+    <p class="worktips-lead">在宅ワークのコツは、うまくやることではなく、<b>まず1回、手を動かしてみること</b>。今日紹介したプロンプトも、使ってみて初めて「自分の武器」になります。</p>
+
+    <div class="wt-grid">
+      <div class="wt-card">
+        <span class="wt-num mincho">01</span>
+        <h4>完璧を待たずに、まず1枚だけ試す</h4>
+        <p>いきなり案件で使おうとせず、まずは自分のスマホの中にある写真1枚で試してみましょう。「へえ、こんな風になるんだ」という小さな驚きが、次の一歩を軽くしてくれます。</p>
+      </div>
+      <div class="wt-card">
+        <span class="wt-num mincho">02</span>
+        <h4>うまくいかなくても、それは失敗じゃない</h4>
+        <p>思った通りの仕上がりにならないことも、もちろんあります。それは「使えない」ではなく「調整の余地がある」というだけ。言葉を少し変えて、もう一度送ってみればOKです。</p>
+      </div>
+      <div class="wt-card">
+        <span class="wt-num mincho">03</span>
+        <h4>できたものを、誰かに見せてみる</h4>
+        <p>完成した1枚をSNSに投稿したり、家族や友人に見せたりするだけでも立派な一歩。反応をもらうことで、次にどんな写真で試したくなるかが見えてきます。</p>
+      </div>
+      <div class="wt-card">
+        <span class="wt-num mincho">04</span>
+        <h4>「できること」を少しずつ増やしていく</h4>
+        <p>1つのプロンプトが使えるようになると、次は別のプロンプト、別のツールへと自然に興味が広がります。フットワークが軽くなるのは、慣れではなく「経験の数」。今日がその1つ目になります。</p>
+      </div>
+    </div>
+
+    <div class="cta-line">
+      <span class="big mincho">まずは、手元の1枚から。</span>
+      <span class="small">今すぐChatGPTを開いて、A・Bどちらかのプロンプトを試してみましょう。</span>
+    </div>
+  </div>
+</section>
+
+<footer><footer>きの子🍄50代からのAI在宅ワーク</footer>
+</footer>
+
+<script>
+function copyPrompt(id, btn){
+  const el = document.getElementById(id);
+  const clone = el.cloneNode(true);
+  const b = clone.querySelector('button');
+  if(b) b.remove();
+  const text = clone.innerText.trim();
+  navigator.clipboard.writeText(text).then(()=>{
+    const original = btn.textContent;
+    btn.textContent = 'コピー済み';
+    setTimeout(()=>{btn.textContent = original;}, 1600);
+  });
+}
+</script>
+
+</body>
+</html>
