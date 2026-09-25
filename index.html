@@ -351,6 +351,76 @@
   }
   .cta-line span.small{font-size:12.5px;color:#d8d5c8;}
 
+
+  /* ---------- LINE CTA ---------- */
+  .line-cta-copy{
+    width:100%;
+    max-width:600px;
+    margin:0 auto;
+    text-align:left;
+    font-size:15px;
+    line-height:2;
+    color:#f1efe6;
+  }
+  .line-cta-copy p{
+    margin:0 0 22px;
+  }
+  .line-cta-copy p:last-child{
+    margin-bottom:0;
+  }
+  .line-cta-copy b{
+    color:#fff;
+    font-weight:500;
+  }
+  .line-cta-highlight{
+    display:block;
+    margin:12px 0 14px;
+    padding:13px 16px 14px;
+    color:#fff;
+    background:rgba(255,255,255,.11);
+    border-left:3px solid #f1e4c9;
+    font-family:'Shippori Mincho',serif;
+    font-size:20px;
+    font-weight:600;
+    line-height:1.7;
+    letter-spacing:.03em;
+  }
+  .line-cta .cta-line{
+    margin-top:34px;
+    padding-top:30px;
+  }
+  .line-btn{
+    display:inline-block;
+    padding:14px 30px;
+    background:#fff;
+    color:var(--moss-deep);
+    text-decoration:none;
+    font-weight:500;
+    font-size:14px;
+    letter-spacing:.04em;
+    border-radius:30px;
+  }
+  @media (max-width:600px){
+    .line-cta{
+      padding:44px 24px;
+    }
+    .line-cta-copy{
+      max-width:none;
+      font-size:14px;
+      line-height:1.95;
+    }
+    .line-cta-highlight{
+      font-size:18px;
+      line-height:1.7;
+      padding:12px 14px 13px;
+    }
+    .line-btn{
+      width:100%;
+      max-width:330px;
+      padding:14px 18px;
+    }
+  }
+
   footer{
     text-align:center;
     padding:40px 0 60px;
@@ -553,41 +623,23 @@
 
 <div class="divider"></div>
 
-<!-- ============ 在宅ワークのコツ ============ -->
+<!-- ============ LINE CTA ============ -->
 <section class="wrap">
-  <div class="worktips">
+  <div class="worktips line-cta">
     <div class="section-label">
-      <span class="num mincho">HOME WORK TIPS</span>
-      <h2>在宅ワークのコツ</h2>
+      <span class="num mincho">AI × HOME WORK</span>
+      <h2>AIを、仕事や収入にも<br>活かしてみたい方へ</h2>
     </div>
-    <p class="worktips-lead">在宅ワークのコツは、うまくやることではなく、<b>まず1回、手を動かしてみること</b>。今日紹介したプロンプトも、使ってみて初めて「自分の武器」になります。</p>
 
-    <div class="wt-grid">
-      <div class="wt-card">
-        <span class="wt-num mincho">01</span>
-        <h4>完璧を待たずに、まず1枚だけ試す</h4>
-        <p>いきなり案件で使おうとせず、まずは自分のスマホの中にある写真1枚で試してみましょう。「へえ、こんな風になるんだ」という小さな驚きが、次の一歩を軽くしてくれます。</p>
-      </div>
-      <div class="wt-card">
-        <span class="wt-num mincho">02</span>
-        <h4>うまくいかなくても、それは失敗じゃない</h4>
-        <p>思った通りの仕上がりにならないことも、もちろんあります。それは「使えない」ではなく「調整の余地がある」というだけ。言葉を少し変えて、もう一度送ってみればOKです。</p>
-      </div>
-      <div class="wt-card">
-        <span class="wt-num mincho">03</span>
-        <h4>できたものを、誰かに見せてみる</h4>
-        <p>完成した1枚をSNSに投稿したり、家族や友人に見せたりするだけでも立派な一歩。反応をもらうことで、次にどんな写真で試したくなるかが見えてきます。</p>
-      </div>
-      <div class="wt-card">
-        <span class="wt-num mincho">04</span>
-        <h4>「できること」を少しずつ増やしていく</h4>
-        <p>1つのプロンプトが使えるようになると、次は別のプロンプト、別のツールへと自然に興味が広がります。フットワークが軽くなるのは、慣れではなく「経験の数」。今日がその1つ目になります。</p>
-      </div>
+    <div class="line-cta-copy">
+      <p>私も最初は、AIでこんな画像が作れることに「すごい！」と思って使っていました。</p>
+      <p>でも実際に使っていくうちに、<span class="line-cta-highlight">AIは画像を作るだけじゃなく、仕事や収入にもつなげられる。</span>そう実感するようになりました。</p>
+      <p>「AIを使って、在宅でできることを増やしたい」そんな方には、こちらで詳しくご案内しています。</p>
     </div>
 
     <div class="cta-line">
-      <span class="big mincho">まずは、手元の1枚から。</span>
-      <span class="small">今すぐChatGPTを開いて、A・Bどちらかのプロンプトを試してみましょう。</span>
+      <!-- ▼ href の # を、LINE友だち追加URLに差し替えてください -->
+      <a href="https://x.gd/YT0Cc" class="line-btn">AIを仕事につなげる方法を見る</a>
     </div>
   </div>
 </section>
